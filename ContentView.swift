@@ -146,7 +146,7 @@ struct ContentView: View {
                     memset(ptr, 0, chunkSize)
                     buffers.append(ptr)
                     let cur = os_proc_available_memory()
-                    let p = min(0.95, Double(startAvail - cur) / Double(max(1, startAvail - safeThreshold)))
+                    let p = min(0.95, Double(max(0, Int64(startAvail) - Int64(cur))) / max(1.0, Double(Int64(startAvail) - Int64(safeThreshold))))
                     DispatchQueue.main.async { progressValue = p }
                     usleep(18000)
                 } else { break }
